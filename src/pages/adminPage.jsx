@@ -3,6 +3,7 @@ import AdminProductsPage from "./admin/adminProductsPage";
 import AdminAddProductPage from "./admin/adminAddProductPage";
 import AdminEditProductPage from "./admin/adminEditProductPage";
 
+
 export default function AdminPage(){
     return(
         <div className="w-full h-screen flex bg-gray-100">
