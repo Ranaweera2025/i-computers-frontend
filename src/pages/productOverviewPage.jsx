@@ -12,6 +12,7 @@ export default function ProductOverviewPage(){
     const [product , setProduct] = useState(null)
     const [status , setStatus] = useState("loading")// loading , success , error
     
+    
     useEffect(
         ()=>{
             // axios.get(import.meta.env.VITE_API_URL + "/products/" + parameters.productId)
