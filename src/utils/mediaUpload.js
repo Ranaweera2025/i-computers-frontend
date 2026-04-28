@@ -1,8 +1,8 @@
 import { createClient } from "@supabase/supabase-js";
 
-let url = "https://qdigycvbjdffqdpmdfpp.supabase.co";
+let url = "https://qkoichhnxowhqdcmknul.supabase.co";
 let key =
-	"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFkaWd5Y3ZiamRmZnFkcG1kZnBwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzQ4NDA4NTEsImV4cCI6MjA5MDQxNjg1MX0.IQHqTHPavRxhHl4pHX25P0tY6IpWbuFB1h217Yba8Ig";
+	"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFrb2ljaGhueG93aHFkY21rbnVsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzMzMTkzMjEsImV4cCI6MjA4ODg5NTMyMX0.9RYfcnz36A88ab4IIIc0_DC-pppbOZJXnYy39pjnWxw";
 const supabase = createClient(url, key);
 
 export default function uploadMedia(file) {

@@ -13,9 +13,9 @@ export default function AdminAddProductPage(){
     const [labelledPrice, setLabelledPrice] = useState("");
     const [description, setDescription] = useState("");
     const [images, setImages] = useState([]);
-    const [brand, setBrand] = useState("Apple");
+    const [brand, setBrand] = useState("");
     const [model, setModel] = useState("");
-    const [category, setCategory] = useState("Laptop");
+    const [category, setCategory] = useState("");
     const [isAvailable, setIsAvailable] = useState(true);
     const [stock, setStock] = useState(0);
     const [isSaving, setIsSaving] = useState(false);
@@ -24,9 +24,7 @@ export default function AdminAddProductPage(){
     async function handleSave(){
 
         try{
-
             setIsSaving(true);
-
             const token = localStorage.getItem("token");
 
             if(token == null){
@@ -88,10 +86,8 @@ export default function AdminAddProductPage(){
             <div className="sticky top-0 w-full h-[100px] rounded-lg bg-accent text-white flex items-center p-5 justify-between shadow-2xl">
                 <h1 className="text-2xl  font-semibold">Add New Product</h1>
                 <div className="h-full  flex justify-center items-center">
-                    <button disabled={isSaving} onClick={handleSave} className="px-4 py-2 bg-green-500 text-white rounded-lg hover:bg-green-600 disabled:opacity-50" isSaving>
-                        {isSaving ? "Saving..." : "Save"}
-                    </button>
-                    <button onClick={()=>navigate('/admin/products')} className="ml-4 px-4 py-2 bg-red-500 text-white rounded-lg hover:bg-red-600">Cancel</button>
+                    <button onClick={handleSave} className="px-4 py-2 bg-green-500 text-white rounded-lg hover:bg-green-600" >{isSaving? "Saving..." : "Save"}</button>
+                    <button className="ml-4 px-4 py-2 bg-red-500 text-white rounded-lg hover:bg-red-600">Cancel</button>
                 </div>
             </div>
             <div className="w-full flex flex-wrap bg-white shadow-2xl p-5 mt-8 rounded-lg">
@@ -119,18 +115,16 @@ export default function AdminAddProductPage(){
                 </div>
                 <div className="w-1/4   p-2">
                     <label className="block mb-2 font-semibold">Price</label>
-                    <input type="number" min="0" step="0.01" className="border border-gray-300 rounded-md p-2 w-full"
+                    <input className="border border-gray-300 rounded-md p-2 w-full"
                         value={price}
                         onChange={(e)=>{setPrice(e.target.value)}}
-                        required
                     />
                 </div>
                 <div className="w-1/4   p-2">
                     <label className="block mb-2 font-semibold">Labelled Price</label>
-                    <input type="number" min="0" step="0.01" className="border border-gray-300 rounded-md p-2 w-full"
+                    <input className="border border-gray-300 rounded-md p-2 w-full"
                         value={labelledPrice}
                         onChange={(e)=>{setLabelledPrice(e.target.value)}}
-                        required
                     />
                 </div>
                 <div className="w-1/4   p-2">
@@ -204,10 +198,9 @@ export default function AdminAddProductPage(){
                 </div>
                 <div className="w-1/4   p-2">
                     <label className="block mb-2 font-semibold">Stock</label>
-                    <input type="number" min="0" className="border border-gray-300 rounded-md p-2 w-full"
+                    <input className="border border-gray-300 rounded-md p-2 w-full"
                         value={stock}
                         onChange={(e)=>{setStock(e.target.value)}}
-                        required
                     />
                 </div>
                 {/* <div className="w-1/4   p-2 flex items-center">
