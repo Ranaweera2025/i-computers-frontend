@@ -101,6 +101,7 @@ export default function ProductOverviewPage(){
                                 <button className="w-62.5 h-16 bg-green-500 text-white text-xl font-semibold rounded-lg cursor-pointer hover:bg-green-700 transition-colors duration-300" onClick={
                                     ()=>{
                                         addToCart(product , 1)
+                                        toast.success("Added to cart successfully!")
                                     }
                                 }>Add to Cart</button>
                                 <Link
