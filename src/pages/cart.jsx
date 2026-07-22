@@ -5,6 +5,7 @@ import { Link } from "react-router-dom"
 
 export default function CartPage(){
     const [cart , setCart] = useState(getCart())
+    
 
     return(
         <div className="w-full min-h-full flex flex-col p-5 pb-20 items-center gap-4">
