@@ -7,7 +7,7 @@ import AdminOrdersPage from "./admin/adminOrdersPage";
 export default function AdminPage(){
     return(
         <div className="w-full h-screen flex  items-center bg-accent">
-            <div className="w-[300px] h-full text-white">
+            <div className="w-[220px] shrink-0 h-full text-white">
 
                 {/* <h1 className="text-2xl font-bold mb-4">Using anchor tags 👇</h1>
 
@@ -25,7 +25,7 @@ export default function AdminPage(){
 
 
             </div>
-            <div className="w-[calc(100%-300px)] h-full bg-primary border-[10px] border-accent rounded-2xl">
+            <div className="w-[calc(100%-220px)] h-full bg-primary border-[10px] border-accent rounded-2xl">
                 <Routes>
                     <Route path="/" element ={<AdminOrdersPage/>} />
                     <Route path="/products" element ={<AdminProductsPage/>} />
