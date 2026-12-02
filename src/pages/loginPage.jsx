@@ -256,7 +256,7 @@ export default function LoginPage() {
   {/* Login card, right side */}
   <div className="w-full lg:w-[42%] flex justify-center items-center z-10 px-4 py-10">
     <div
-      className="w-full max-w-[350px] px-8 sm:px-10 py-12 rounded-[28px] flex flex-col items-center"
+      className="w-full max-w-[420px] px-8 sm:px-10 py-12 rounded-[28px] flex flex-col items-center"
       style={{
         background: "rgba(255, 255, 255, 0.05)",
         backdropFilter: "blur(30px)",
@@ -267,7 +267,15 @@ export default function LoginPage() {
     >
 
       {/* Logo */}
-     
+      <div
+        className="ic-display w-14 h-14 rounded-2xl mb-6 flex items-center justify-center text-2xl font-bold text-white"
+        style={{
+          background: "linear-gradient(135deg, #6366f1, #8b5cf6 60%, #ec4899)",
+          boxShadow: "0 10px 30px rgba(99,102,241,0.5)",
+        }}
+      >
+        i
+      </div>
 
       <h1 className="ic-display text-3xl font-semibold text-white mb-1 tracking-tight">
         Welcome back

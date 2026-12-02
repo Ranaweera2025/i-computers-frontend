@@ -6,8 +6,6 @@ import { BiEdit } from "react-icons/bi";
 import LoadingAnimation from "../../components/loadingAnimation";
 import ProductDeleteModal from "../../components/productDeleteModal";
 
-// Shared style token (styling only)
-const thCls = "text-left font-medium px-5 py-4 text-[11px] text-white/50 whitespace-nowrap";
 
 export default function AdminProductsPage() {
     const [products, setProducts] = useState([]);
@@ -38,88 +36,31 @@ export default function AdminProductsPage() {
     );
 
     return (
-        <div
-            className="ic-body w-full h-full overflow-y-scroll p-4 md:p-6 relative bg-[#050505]"
-            style={{ colorScheme: "dark" }}
-        >
-            <style>{`
-                @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&family=Sora:wght@500;600;700&display=swap');
-                .ic-body { font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif; }
-                .ic-display { font-family: 'Sora', ui-sans-serif, system-ui, sans-serif; }
-            `}</style>
-
-            {/* Ambient lime glow + dot grid */}
-            <div
-                className="absolute inset-0 pointer-events-none"
-                style={{
-                    background:
-                        "radial-gradient(600px circle at 8% 0%, rgba(139,92,246,0.14), transparent 60%), radial-gradient(500px circle at 100% 100%, rgba(139,92,246,0.07), transparent 60%)",
-                }}
-            />
-            <div
-                className="absolute inset-0 opacity-[0.07] pointer-events-none"
-                style={{
-                    backgroundImage: "radial-gradient(#fff 1px, transparent 1px)",
-                    backgroundSize: "28px 28px",
-                }}
-            />
-
-            {/* Header */}
-            <div
-                className="sticky top-0 z-20 w-full min-h-[88px] rounded-2xl text-white flex items-center justify-between px-6 py-4 mb-6"
-                style={{
-                    background: "rgba(10,10,10,0.75)",
-                    backdropFilter: "blur(24px)",
-                    WebkitBackdropFilter: "blur(24px)",
-                    border: "1px solid rgba(255,255,255,0.12)",
-                    boxShadow: "0 20px 60px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.1)",
-                }}
-            >
-                <div className="flex items-center gap-4">
-                    
-                    <div>
-                        <h1 className="ic-display text-lg md:text-xl font-semibold tracking-tight">Products</h1>
-                        <p className="text-white/50 text-[13px]">Manage your store inventory with ease</p>
-                    </div>
-                </div>
-                <div
-                    className="flex items-center gap-2 px-4 py-2 rounded-xl"
-                    style={{
-                        background: "rgba(139,92,246,0.08)",
-                        border: "1px solid rgba(139,92,246,0.3)",
-                    }}
-                >
-                    <span className="text-[13px] text-white/60">Total products</span>
-                    <span className="ic-display text-base font-semibold text-violet-300">{products.length}</span>
+        <div className="w-full h-full overflow-y-scroll bg-gray-50 p-6 rounded-lg">
+            <div className="sticky top-0 z-10 w-full min-h-[90px] rounded-2xl bg-white border border-gray-200 shadow-sm flex items-center justify-between px-6 mb-6">
+                <div>
+                    <h1 className="text-3xl font-bold text-gray-800">Products</h1>
+                    <p className="text-sm text-gray-500 mt-1">Manage your store inventory with ease</p>
                 </div>
             </div>
 
             {
                 isProductsAreLoaded ?
-                    <div
-                        className="relative w-full overflow-x-auto rounded-[24px]"
-                        style={{
-                            background: "rgba(255,255,255,0.04)",
-                            backdropFilter: "blur(30px)",
-                            WebkitBackdropFilter: "blur(30px)",
-                            border: "1px solid rgba(255,255,255,0.12)",
-                            boxShadow: "0 30px 90px rgba(0,0,0,0.7), inset 0 1px 0 rgba(255,255,255,0.12)",
-                        }}
-                    >
-                        <table className="w-full min-w-[1200px] text-[13px] text-white/80">
-                            <thead className="bg-white/[0.04]">
+                    <div className="w-full overflow-x-auto rounded-2xl border border-gray-200 bg-white shadow-sm">
+                        <table className="w-full min-w-[1200px] text-sm text-gray-700">
+                            <thead className="bg-gray-100 text-gray-600">
                                 <tr>
-                                    <th className={thCls}>Image</th>
-                                    <th className={thCls}>Product ID</th>
-                                    <th className={thCls}>Name</th>
-                                    <th className={thCls}>Price</th>
-                                    <th className={thCls}>Labelled Price</th>
-                                    <th className={thCls}>Brand</th>
-                                    <th className={thCls}>Model</th>
-                                    <th className={thCls}>Category</th>
-                                    <th className={thCls}>Availability</th>
-                                    <th className={thCls}>Stock</th>
-                                    <th className={thCls}>Actions</th>
+                                    <th className="text-left font-semibold px-5 py-4">Image</th>
+                                    <th className="text-left font-semibold px-5 py-4">Product ID</th>
+                                    <th className="text-left font-semibold px-5 py-4">Name</th>
+                                    <th className="text-left font-semibold px-5 py-4">Price</th>
+                                    <th className="text-left font-semibold px-5 py-4">Labelled Price</th>
+                                    <th className="text-left font-semibold px-5 py-4">Brand</th>
+                                    <th className="text-left font-semibold px-5 py-4">Model</th>
+                                    <th className="text-left font-semibold px-5 py-4">Category</th>
+                                    <th className="text-left font-semibold px-5 py-4">Availability</th>
+                                    <th className="text-left font-semibold px-5 py-4">Stock</th>
+                                    <th className="text-left font-semibold px-5 py-4">Actions</th>
                                 </tr>
                             </thead>
 
@@ -129,54 +70,54 @@ export default function AdminProductsPage() {
                                         return (
                                             <tr
                                                 key={item.productId}
-                                                className="border-t border-white/10 hover:bg-violet-500/[0.06] transition-colors duration-200"
+                                                className="border-t border-gray-200 hover:bg-gray-50 transition-colors duration-200"
                                             >
                                                 <td className="px-5 py-4">
                                                     <img
                                                         src={item.images[0]}
                                                         alt={item.name}
-                                                        className="w-16 h-16 object-cover rounded-xl border border-white/15 bg-white/10"
+                                                        className="w-16 h-16 object-cover rounded-xl border border-gray-200 bg-white"
                                                     />
                                                 </td>
 
                                                 <td className="px-5 py-4">
-                                                    <span className="inline-block rounded-lg bg-white/[0.07] border border-white/10 px-2.5 py-1 text-[11px] font-medium text-white/70">
+                                                    <span className="inline-block rounded-md bg-gray-100 px-3 py-1 text-xs font-medium text-gray-600">
                                                         {item.productId}
                                                     </span>
                                                 </td>
 
                                                 <td className="px-5 py-4">
-                                                    <div className="font-medium text-white">{item.name}</div>
+                                                    <div className="font-semibold text-gray-800">{item.name}</div>
                                                 </td>
 
-                                                <td className="ic-display px-5 py-4 font-semibold text-violet-300 whitespace-nowrap">
+                                                <td className="px-5 py-4 font-semibold text-green-600">
                                                     Rs. {item.price}
                                                 </td>
 
-                                                <td className="px-5 py-4 text-white/40 line-through whitespace-nowrap">
+                                                <td className="px-5 py-4 text-gray-500">
                                                     Rs. {item.labelledPrice}
                                                 </td>
 
-                                                <td className="px-5 py-4 text-white/75">
+                                                <td className="px-5 py-4 text-gray-700">
                                                     {item.brand || "-"}
                                                 </td>
 
-                                                <td className="px-5 py-4 text-white/60">
+                                                <td className="px-5 py-4 text-gray-600">
                                                     {item.model || "-"}
                                                 </td>
 
                                                 <td className="px-5 py-4">
-                                                    <span className="inline-block rounded-full border border-white/20 bg-white/[0.06] text-white/80 px-2.5 py-1 text-[11px] font-medium whitespace-nowrap">
+                                                    <span className="inline-block rounded-full bg-blue-50 text-blue-600 px-3 py-1 text-xs font-medium">
                                                         {item.category}
                                                     </span>
                                                 </td>
 
                                                 <td className="px-5 py-4">
                                                     <span
-                                                        className={`inline-block rounded-full border px-2.5 py-1 text-[11px] font-medium ${
+                                                        className={`inline-block rounded-full px-3 py-1 text-xs font-semibold ${
                                                             item.isAvailable
-                                                                ? "bg-violet-500/15 text-violet-300 border-violet-400/40"
-                                                                : "bg-red-500/15 text-red-300 border-red-400/30"
+                                                                ? "bg-green-50 text-green-600"
+                                                                : "bg-red-50 text-red-600"
                                                         }`}
                                                     >
                                                         {item.isAvailable ? "Available" : "Unavailable"}
@@ -184,7 +125,7 @@ export default function AdminProductsPage() {
                                                 </td>
 
                                                 <td className="px-5 py-4">
-                                                    <span className="ic-display font-semibold text-white">{item.stock}</span>
+                                                    <span className="font-semibold text-gray-800">{item.stock}</span>
                                                 </td>
 
                                                 <td className="px-5 py-4">
@@ -198,9 +139,9 @@ export default function AdminProductsPage() {
                                                         <Link
                                                             to="/admin/edit-product"
                                                             state={item}
-                                                            className="group w-9 h-9 rounded-xl border border-violet-400/40 bg-violet-500/10 flex items-center justify-center hover:bg-violet-500 hover:-translate-y-0.5 transition-all duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-violet-300"
+                                                            className="w-9 h-9 rounded-lg border border-blue-100 bg-blue-50 flex items-center justify-center hover:bg-blue-100 transition-colors"
                                                         >
-                                                            <BiEdit className="text-lg text-violet-300 group-hover:text-white cursor-pointer transition-colors" />
+                                                            <BiEdit className="text-xl text-blue-600 cursor-pointer" />
                                                         </Link>
                                                     </div>
                                                 </td>
@@ -212,19 +153,12 @@ export default function AdminProductsPage() {
                         </table>
                     </div>
                     :
-                    <div className="relative">
-                        <LoadingAnimation />
-                    </div>
+                    <LoadingAnimation />
             }
 
             <Link
                 to="/admin/add-product"
-                className="fixed bottom-8 right-8 z-30 w-[64px] h-[64px] flex justify-center items-center text-white text-2xl rounded-2xl hover:scale-105 hover:-translate-y-0.5 transition-transform duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-                style={{
-                    background: "linear-gradient(135deg, #7c3aed, #a855f7)",
-                    boxShadow: "0 15px 40px rgba(139,92,246,0.45), inset 0 1px 0 rgba(255,255,255,0.5)",
-                }}
-                aria-label="Add product"
+                className="fixed bottom-8 right-8 w-[64px] h-[64px] bg-accent flex justify-center items-center text-white text-3xl rounded-2xl shadow-lg hover:scale-105 transition-transform duration-200"
             >
                 <FaPlus />
             </Link>
